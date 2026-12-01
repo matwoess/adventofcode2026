@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static java.lang.IO.println;
 
@@ -17,31 +18,29 @@ public class Day01 {
 		println("Answer 2: " + answer2); // 138043584
 	}
 
-	private int part1(List<Integer> labels) {
-		var sortedOccurrences = getSortedOccurrences(labels);
-		int o1 = sortedOccurrences.getLast().getKey();
-		int o2 = sortedOccurrences.get(sortedOccurrences.size() - 2).getKey();
-		int o3 = sortedOccurrences.get(sortedOccurrences.size() - 3).getKey();
-		return o1 * o2 * o3;
-	}
-
-	private static List<Map.Entry<Integer, Integer>> getSortedOccurrences(List<Integer> labels) {
-		Map<Integer, Integer> occurrences = new HashMap<>();
-		for (Integer label : labels) {
-			int newCount = occurrences.getOrDefault(label, 0) + 1;
-			occurrences.put(label, newCount);
-		}
-		return occurrences.entrySet().stream().sorted(Map.Entry.comparingByValue()).toList();
-	}
-
-	private int part2(List<Integer> labels) {
-		var sortedOccurrences = getSortedOccurrences(labels);
-		return sortedOccurrences.getFirst().getKey() *
-				sortedOccurrences.get(1).getKey() *
-				sortedOccurrences.get(2).getKey();
-	}
-
 	private List<Integer> preProcessData(List<String> input) {
 		return input.stream().map(Integer::parseInt).toList();
+	}
+
+	private int part1(List<Integer> ids) {
+		var sortedIds = getSortedIds(ids);
+		return sortedIds.subList(sortedIds.size() - 3, sortedIds.size()).stream()
+				.reduce(1, (acc, val) -> acc * val);
+	}
+
+	private int part2(List<Integer> ids) {
+		var sortedIds = getSortedIds(ids);
+		return sortedIds.subList(0, 3).stream()
+				.reduce(1, (acc, val) -> acc * val);
+	}
+
+	private static List<Integer> getSortedIds(List<Integer> ids) {
+		Map<Integer, Long> counts = ids.stream()
+				.collect(Collectors.groupingBy(id -> id, Collectors.counting()));
+		return counts.entrySet().stream()
+				.sorted(Comparator.comparingLong(Map.Entry::getValue))
+				.mapToInt(Map.Entry::getKey)
+				.boxed()
+				.toList();
 	}
 }
