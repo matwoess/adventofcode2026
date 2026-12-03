@@ -12,7 +12,7 @@ import static java.lang.IO.println;
 
 public class Day02 {
 	void main() throws IOException {
-		var input = Files.readString(Path.of("inputs/day02.txt"));
+		var input = readInput(Path.of("inputs/day02.txt"));
 		var data = preProcessData(input);
 		var answer1 = part1(data);
 		println("Answer 1: " + answer1); // 3690
@@ -20,7 +20,11 @@ public class Day02 {
 		println("Answer 2: " + answer2); // 6115
 	}
 
-	private int part1(List<Waypoint> program) {
+	static String readInput(Path inputFile) throws IOException {
+		return Files.readString(inputFile);
+	}
+
+	static int part1(List<Waypoint> program) {
 		int sum = 0;
 		Waypoint current = Waypoint.r;
 		for (Waypoint next : program) {
@@ -31,7 +35,7 @@ public class Day02 {
 		return sum;
 	}
 
-	private int part2(List<Waypoint> program) {
+	static int part2(List<Waypoint> program) {
 		int sum = 0;
 		ArrayList<Waypoint> remaining = new ArrayList<>(program);
 		Waypoint current = Waypoint.r;
@@ -53,11 +57,11 @@ public class Day02 {
 		return sum;
 	}
 
-	private List<Waypoint> preProcessData(String input) {
+	static List<Waypoint> preProcessData(String input) {
 		return Arrays.stream(input.split("")).map(Waypoint::valueOf).toList();
 	}
 
-	private static int getDistance(Waypoint next, Waypoint current) {
+	static int getDistance(Waypoint next, Waypoint current) {
 		if (next.ordinal() == current.ordinal()) {
 			return Waypoint.values().length;
 		} else if (next.ordinal() > current.ordinal()) {
