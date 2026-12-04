@@ -12,15 +12,14 @@ import static java.lang.IO.println;
 
 public class Day02 {
 	void main() throws IOException {
-		var data = parseInput(Path.of("inputs/day02.txt"));
+		var data = parseInput(Files.readString(Path.of("inputs/day02.txt")));
 		var answer1 = part1(data);
 		println("Answer 1: " + answer1); // 3690
 		var answer2 = part2(data);
 		println("Answer 2: " + answer2); // 6115
 	}
 
-	static List<Waypoint> parseInput(Path inputFile) throws IOException {
-		String input = Files.readString(inputFile);
+	static List<Waypoint> parseInput(String input) {
 		return Arrays.stream(input.split("")).map(Waypoint::valueOf).toList();
 	}
 
