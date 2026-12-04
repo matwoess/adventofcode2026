@@ -9,16 +9,15 @@ import static java.lang.IO.println;
 
 public class Day03 {
 	void main() throws IOException {
-		var data = parseInput(Path.of("inputs/day03.txt"));
+		var data = parseInput(Files.readString(Path.of("inputs/day03.txt")));
 		var answer1 = part1(data);
 		println("Answer 1: " + answer1); // 398
 		var answer2 = part2(data);
 		println("Answer 2: " + answer2); // 2076
 	}
 
-	private String[][] parseInput(Path inputFile) throws IOException {
-		String input = Files.readString(inputFile);
-		return Stream.of(input.split("\n"))
+	private String[][] parseInput(String input) throws IOException {
+		return input.lines()
 			.map(line -> line.split(""))
 			.toArray(String[][]::new);
 	}
