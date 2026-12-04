@@ -9,16 +9,18 @@ import static java.lang.IO.println;
 
 public class Day03 {
 	void main() throws IOException {
-		var input = readInput(Path.of("inputs/day03.txt"));
-		var data = preProcessData(input);
+		var data = parseInput(Path.of("inputs/day03.txt"));
 		var answer1 = part1(data);
 		println("Answer 1: " + answer1); // 398
 		var answer2 = part2(data);
 		println("Answer 2: " + answer2); // 2076
 	}
 
-	static String readInput(Path inputFile) throws IOException {
-		return Files.readString(inputFile);
+	private String[][] parseInput(Path inputFile) throws IOException {
+		String input = Files.readString(inputFile);
+		return Stream.of(input.split("\n"))
+			.map(line -> line.split(""))
+			.toArray(String[][]::new);
 	}
 
 	private int part1(String[][] data) {
@@ -60,6 +62,7 @@ public class Day03 {
 	}
 
 	record Vec2(int x, int y) {
+
 		Vec2 plus(Vec2 other) {
 			return new Vec2(this.x + other.x, this.y + other.y);
 		}
@@ -86,22 +89,11 @@ public class Day03 {
 					var br = tr.plus(dist);
 					if (!tr.inBounds(data) || !br.inBounds(data)) continue;
 					if ("#".equals(data[tr.x][tr.y]) && "#".equals(data[br.x][br.y])) {
-						printSquare(tl,tr,bl,br);
 						nSquares++;
 					}
 				}
 			}
 		}
 		return nSquares;
-	}
-
-	private void printSquare(Vec2 tl, Vec2 tr, Vec2 bl, Vec2 br) {
-		println("%s, %s, %s, %s".formatted(tl, tr, bl, br));
-	}
-
-	private String[][] preProcessData(String input) {
-		return Stream.of(input.split("\n"))
-			.map(line -> line.split(""))
-			.toArray(String[][]::new);
 	}
 }
