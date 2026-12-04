@@ -12,7 +12,7 @@ import static java.lang.IO.println;
 
 public class Day02 {
 	void main() throws IOException {
-		var data = parseInput(Path.of("inputs/day01.txt"));
+		var data = parseInput(Path.of("inputs/day02.txt"));
 		var answer1 = part1(data);
 		println("Answer 1: " + answer1); // 3690
 		var answer2 = part2(data);
