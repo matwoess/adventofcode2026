@@ -61,22 +61,6 @@ public class Day03 {
 		return nSquares;
 	}
 
-	record Vec2(int x, int y) {
-
-		Vec2 plus(Vec2 other) {
-			return new Vec2(this.x + other.x, this.y + other.y);
-		}
-
-		Vec2 minus(Vec2 other) {
-			return new Vec2(this.x - other.x, this.y - other.y);
-		}
-
-		boolean inBounds(String[][] data) {
-			return x >= 0 && x < data.length
-				&& y >= 0 && y < data[0].length;
-		}
-	}
-
 	private int findRotatedSquares(String[][] data, int fromR, int fromC) {
 		int nSquares = 0;
 		var tl = new Vec2(fromR, fromC);
@@ -85,10 +69,10 @@ public class Day03 {
 				if ("#".equals(data[r][c])) {
 					var bl = new Vec2(r, c);
 					var dist = bl.minus(tl);
-					var tr = tl.plus(new Vec2(-dist.y, dist.x));
+					var tr = tl.plus(dist.rot90());
 					var br = tr.plus(dist);
 					if (!tr.inBounds(data) || !br.inBounds(data)) continue;
-					if ("#".equals(data[tr.x][tr.y]) && "#".equals(data[br.x][br.y])) {
+					if ("#".equals(data[tr.x()][tr.y()]) && "#".equals(data[br.x()][br.y()])) {
 						nSquares++;
 					}
 				}
