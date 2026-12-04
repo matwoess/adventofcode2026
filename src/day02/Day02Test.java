@@ -14,7 +14,7 @@ import static day02.Day02.parseInput;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class Day02Test {
-	private final Path EXAMPLES_FOLDER = Path.of("examples");
+	private final Path EXAMPLES_FOLDER = Path.of("examples/day02");
 	private final Path INPUTS_FOLDER = Path.of("inputs");
 
 	@ParameterizedTest
