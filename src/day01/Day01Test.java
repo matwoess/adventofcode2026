@@ -17,8 +17,29 @@ import static day01.Day01.part2;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class Day01Test {
-	private final Path EXAMPLES_FOLDER = Path.of("examples/day01");
 	private final Path INPUTS_FOLDER = Path.of("inputs");
+	private final String EXAMPLE = """
+		57
+		57
+		55
+		57
+		76
+		78
+		57
+		45
+		43
+		78
+		43
+		76
+		43
+		78
+		57
+		45
+		57
+		76
+		43
+		43
+		76""";
 
 	@ParameterizedTest
 	@MethodSource("providePart1Examples")
@@ -53,15 +74,15 @@ class Day01Test {
 		Assertions.assertEquals(expected, result);
 	}
 
-	private Stream<Arguments> providePart1Examples() throws IOException {
+	private Stream<Arguments> providePart1Examples() {
 		return Stream.of(
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day01.txt")), 186276)
+			Arguments.of(EXAMPLE, 186276)
 		);
 	}
 
-	private Stream<Arguments> providePart2Examples() throws IOException {
+	private Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day01.txt")), 193050)
+			Arguments.of(EXAMPLE, 193050)
 		);
 	}
 

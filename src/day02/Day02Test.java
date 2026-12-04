@@ -15,7 +15,6 @@ import static day02.Day02.parseInput;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class Day02Test {
-	private final Path EXAMPLES_FOLDER = Path.of("examples/day02");
 	private final Path INPUTS_FOLDER = Path.of("inputs");
 
 	@ParameterizedTest
@@ -51,21 +50,21 @@ class Day02Test {
 		Assertions.assertEquals(expected, result);
 	}
 
-	private Stream<Arguments> providePart1Examples() throws IOException {
+	private Stream<Arguments> providePart1Examples() {
 		return Stream.of(
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day02_1.txt")), 16),
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day02_2.txt")), 11),
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day02_3.txt")), 30),
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day02_4.txt")), 35)
+			Arguments.of("obbvb", 16),
+			Arguments.of("roygbv", 11),
+			Arguments.of("vbgyor", 30),
+			Arguments.of("vvvvvv", 35)
 		);
 	}
 
-	private Stream<Arguments> providePart2Examples() throws IOException {
+	private Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day02_5.txt")), 32),
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day02_6.txt")), 33),
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day02_7.txt")), 55),
-			Arguments.of(Files.readString(EXAMPLES_FOLDER.resolve("day02_8.txt")), 103)
+			Arguments.of("rybryb", 32),
+			Arguments.of("vrvbvg", 33),
+			Arguments.of("groovyyoyo", 55),
+			Arguments.of("roygbvroygbvroygbv", 103)
 		);
 	}
 
