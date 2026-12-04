@@ -10,8 +10,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.stream.Stream;
 
-import static day02.Day02.preProcessData;
-import static day02.Day02.readInput;
+import static day02.Day02.parseInput;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class Day02Test {
@@ -21,7 +20,7 @@ class Day02Test {
 	@ParameterizedTest
 	@MethodSource("providePart1Examples")
 	void part1Examples(Path inputFile, int expected) throws IOException {
-		var data = preProcessData(readInput(inputFile));
+		var data = parseInput(inputFile);
 		var result = Day02.part1(data);
 		Assertions.assertEquals(expected, result);
 	}
@@ -30,7 +29,7 @@ class Day02Test {
 	@ParameterizedTest
 	@MethodSource("providePart1Solution")
 	void part1Solution(Path inputFile, int expected) throws IOException {
-		var data = preProcessData(readInput(inputFile));
+		var data = parseInput(inputFile);
 		var result = Day02.part1(data);
 		Assertions.assertEquals(expected, result);
 	}
@@ -38,7 +37,7 @@ class Day02Test {
 	@ParameterizedTest
 	@MethodSource("providePart2Examples")
 	void part2Examples(Path inputFile, int expected) throws IOException {
-		var data = preProcessData(readInput(inputFile));
+		var data = parseInput(inputFile);
 		var result = Day02.part2(data);
 		Assertions.assertEquals(expected, result);
 	}
@@ -46,7 +45,7 @@ class Day02Test {
 	@ParameterizedTest
 	@MethodSource("providePart2Solution")
 	void part2Solution(Path inputFile, int expected) throws IOException {
-		var data = preProcessData(readInput(inputFile));
+		var data = parseInput(inputFile);
 		var result = Day02.part2(data);
 		Assertions.assertEquals(expected, result);
 	}

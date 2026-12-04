@@ -10,15 +10,15 @@ import static java.lang.IO.println;
 
 public class Day01 {
 	void main() throws IOException {
-		var input = Files.readAllLines(Path.of("inputs/day01.txt"));
-		var data = preProcessData(input);
+		var data = parseInput(Path.of("inputs/day01.txt"));
 		var answer1 = part1(data);
 		println("Answer 1: " + answer1); // 182499840
 		var answer2 = part2(data);
 		println("Answer 2: " + answer2); // 138043584
 	}
 
-	private List<Integer> preProcessData(List<String> input) {
+	private List<Integer> parseInput(Path inputFile) throws IOException {
+		List<String> input = Files.readAllLines(inputFile);
 		return input.stream().map(Integer::parseInt).toList();
 	}
 

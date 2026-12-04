@@ -12,16 +12,16 @@ import static java.lang.IO.println;
 
 public class Day02 {
 	void main() throws IOException {
-		var input = readInput(Path.of("inputs/day02.txt"));
-		var data = preProcessData(input);
+		var data = parseInput(Path.of("inputs/day01.txt"));
 		var answer1 = part1(data);
 		println("Answer 1: " + answer1); // 3690
 		var answer2 = part2(data);
 		println("Answer 2: " + answer2); // 6115
 	}
 
-	static String readInput(Path inputFile) throws IOException {
-		return Files.readString(inputFile);
+	static List<Waypoint> parseInput(Path inputFile) throws IOException {
+		String input = Files.readString(inputFile);
+		return Arrays.stream(input.split("")).map(Waypoint::valueOf).toList();
 	}
 
 	static int part1(List<Waypoint> program) {
@@ -55,10 +55,6 @@ public class Day02 {
 			}
 		}
 		return sum;
-	}
-
-	static List<Waypoint> preProcessData(String input) {
-		return Arrays.stream(input.split("")).map(Waypoint::valueOf).toList();
 	}
 
 	static int getDistance(Waypoint next, Waypoint current) {
