@@ -17,18 +17,18 @@ public class Day01 {
 		println("Answer 2: " + answer2); // 138043584
 	}
 
-	private List<Integer> parseInput(Path inputFile) throws IOException {
+	static List<Integer> parseInput(Path inputFile) throws IOException {
 		List<String> input = Files.readAllLines(inputFile);
 		return input.stream().map(Integer::parseInt).toList();
 	}
 
-	private int part1(List<Integer> ids) {
+	static int part1(List<Integer> ids) {
 		var sortedIds = getSortedIds(ids);
 		return sortedIds.subList(sortedIds.size() - 3, sortedIds.size()).stream()
 				.reduce(1, (acc, val) -> acc * val);
 	}
 
-	private int part2(List<Integer> ids) {
+	static int part2(List<Integer> ids) {
 		var sortedIds = getSortedIds(ids);
 		return sortedIds.subList(0, 3).stream()
 				.reduce(1, (acc, val) -> acc * val);
