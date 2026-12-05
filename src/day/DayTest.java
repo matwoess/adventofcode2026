@@ -6,14 +6,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.stream.Stream;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public abstract class DayTest<DATA, OUT> {
-	private final Path INPUTS_FOLDER = Path.of("inputs");
 	private final Day<DATA, OUT> day;
 
 	protected DayTest(Day<DATA, OUT> day) {
@@ -44,12 +40,4 @@ public abstract class DayTest<DATA, OUT> {
 	protected abstract Stream<Arguments> providePart1Solution();
 
 	protected abstract Stream<Arguments> providePart2Solution();
-
-	protected String readInputFile(String inputFileName) {
-		try {
-			return Files.readString(INPUTS_FOLDER.resolve(inputFileName));
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
-	}
 }

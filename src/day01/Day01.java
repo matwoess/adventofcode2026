@@ -2,21 +2,12 @@ package day01;
 
 import day.Day;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static java.lang.IO.println;
-
 public class Day01 implements Day<List<Integer>, Integer> {
-	void main() throws IOException {
-		var data = parseInput(Files.readString(Path.of("inputs/day01.txt")));
-		var answer1 = part1(data);
-		println("Answer 1: " + answer1); // 182499840
-		var answer2 = part2(data);
-		println("Answer 2: " + answer2); // 138043584
+	void main() {
+		run("inputs/day01.txt");
 	}
 
 	@Override
