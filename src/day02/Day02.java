@@ -66,6 +66,4 @@ public class Day02 {
 			return rest + next.ordinal();
 		}
 	}
-
-	enum Waypoint {r, o, y, g, b, v}
 }
