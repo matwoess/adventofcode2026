@@ -2,23 +2,14 @@ package day02;
 
 import day.Day;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
-import static java.lang.IO.println;
-
 public class Day02 implements Day<List<Waypoint>, Integer> {
-	void main() throws IOException {
-		var data = parseInput(Files.readString(Path.of("inputs/day02.txt")));
-		var answer1 = part1(data);
-		println("Answer 1: " + answer1); // 3690
-		var answer2 = part2(data);
-		println("Answer 2: " + answer2); // 6115
+	void main() {
+		run("inputs/day01.txt");
 	}
 
 	@Override
