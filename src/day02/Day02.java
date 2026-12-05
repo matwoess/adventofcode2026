@@ -1,5 +1,7 @@
 package day02;
 
+import day.Day;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -10,7 +12,7 @@ import java.util.List;
 
 import static java.lang.IO.println;
 
-public class Day02 {
+public class Day02 implements Day<List<Waypoint>, Integer> {
 	void main() throws IOException {
 		var data = parseInput(Files.readString(Path.of("inputs/day02.txt")));
 		var answer1 = part1(data);
@@ -19,11 +21,13 @@ public class Day02 {
 		println("Answer 2: " + answer2); // 6115
 	}
 
-	static List<Waypoint> parseInput(String input) {
+	@Override
+	public List<Waypoint> parseInput(String input) {
 		return Arrays.stream(input.split("")).map(Waypoint::valueOf).toList();
 	}
 
-	static int part1(List<Waypoint> program) {
+	@Override
+	public Integer part1(List<Waypoint> program) {
 		int sum = 0;
 		Waypoint current = Waypoint.r;
 		for (Waypoint next : program) {
@@ -34,7 +38,8 @@ public class Day02 {
 		return sum;
 	}
 
-	static int part2(List<Waypoint> program) {
+	@Override
+	public Integer part2(List<Waypoint> program) {
 		int sum = 0;
 		ArrayList<Waypoint> remaining = new ArrayList<>(program);
 		Waypoint current = Waypoint.r;
