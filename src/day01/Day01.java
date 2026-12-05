@@ -1,5 +1,7 @@
 package day01;
 
+import day.Day;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -8,7 +10,7 @@ import java.util.stream.Collectors;
 
 import static java.lang.IO.println;
 
-public class Day01 {
+public class Day01 implements Day<List<Integer>, Integer> {
 	void main() throws IOException {
 		var data = parseInput(Files.readString(Path.of("inputs/day01.txt")));
 		var answer1 = part1(data);
@@ -17,17 +19,20 @@ public class Day01 {
 		println("Answer 2: " + answer2); // 138043584
 	}
 
-	static List<Integer> parseInput(String input) {
+	@Override
+	public List<Integer> parseInput(String input) {
 		return input.lines().map(Integer::parseInt).toList();
 	}
 
-	static int part1(List<Integer> ids) {
+	@Override
+	public Integer part1(List<Integer> ids) {
 		var sortedIds = getSortedIds(ids);
 		return sortedIds.subList(sortedIds.size() - 3, sortedIds.size()).stream()
 			.reduce(1, (acc, val) -> acc * val);
 	}
 
-	static int part2(List<Integer> ids) {
+	@Override
+	public Integer part2(List<Integer> ids) {
 		var sortedIds = getSortedIds(ids);
 		return sortedIds.subList(0, 3).stream()
 			.reduce(1, (acc, val) -> acc * val);
