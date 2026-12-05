@@ -1,31 +1,27 @@
 package dayXX;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import day.Day;
+
 import java.util.List;
 
-import static java.lang.IO.println;
-
-public class DayXX {
-	void main() throws IOException {
-		var input = Files.readAllLines(Path.of("inputs/dayXX.txt"));
-		var data = preProcessData(input);
-		var answer1 = part1(data);
-		println("Answer 1: " + answer1); // ANSWER
-		var answer2 = part2(data);
-		println("Answer 2: " + answer2); // ANSWER
+public class DayXX implements Day<List<String>, Integer> {
+	void main() {
+		run("inputs/dayXX.txt");
 	}
 
-	private int part1(List<T> data) {
-		return 0;
+	@Override
+	public List<String> parseInput(String input) {
+		return null;
 	}
 
-	private int part2(List<T> data) {
-		return 0;
+	@Override
+	public Integer part1(List<String> data) {
+		int sum = 0;
+		return sum;
 	}
 
-	private List<T> preProcessData(List<String> input) {
-		return List.of();
+	public Integer part2(List<String> data) {
+		int sum = 0;
+		return sum;
 	}
 }

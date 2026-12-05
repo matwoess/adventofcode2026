@@ -2,13 +2,11 @@ package day01;
 
 import day.DayTest;
 import day.Input;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.params.provider.Arguments;
 
 import java.util.List;
 import java.util.stream.Stream;
 
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class Day01Test extends DayTest<List<Integer>, Integer> {
 	private final String EXAMPLE = """
 		57
