@@ -40,24 +40,24 @@ class Day01Test extends DayTest<List<Integer>, Integer> {
 	@Override
 	protected Stream<Arguments> providePart1Examples() {
 		return Stream.of(
-			Arguments.of(EXAMPLE, 186276)
+			Arguments.of(186276, EXAMPLE)
 		);
 	}
 
 	@Override
 	protected Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-			Arguments.of(EXAMPLE, 193050)
+			Arguments.of(193050, EXAMPLE)
 		);
 	}
 
 	@Override
 	protected Stream<Arguments> providePart1Solution() {
-		return Stream.of(Arguments.of(Input.readInputFile("day01.txt"), 182499840));
+		return Stream.of(Arguments.of(182499840, Input.readInputFile("day01.txt")));
 	}
 
 	@Override
 	protected Stream<Arguments> providePart2Solution() {
-		return Stream.of(Arguments.of(Input.readInputFile("day01.txt"), 138043584));
+		return Stream.of(Arguments.of(138043584, Input.readInputFile("day01.txt")));
 	}
 }

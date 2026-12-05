@@ -18,7 +18,7 @@ public abstract class DayTest<DATA, OUT> {
 
 	@ParameterizedTest
 	@MethodSource({"providePart1Examples", "providePart1Solution"})
-	protected void part1Examples(String input, OUT expected) {
+	protected void part1Examples(OUT expected, String input) {
 		DATA data = day.parseInput(input);
 		OUT actual = day.part1(data);
 		Assertions.assertEquals(expected, actual);
@@ -27,7 +27,7 @@ public abstract class DayTest<DATA, OUT> {
 
 	@ParameterizedTest
 	@MethodSource({"providePart2Examples", "providePart2Solution"})
-	protected void part2Examples(String input, OUT expected) {
+	protected void part2Examples(OUT expected, String input) {
 		DATA data = day.parseInput(input);
 		OUT actual = day.part2(data);
 		Assertions.assertEquals(expected, actual);
