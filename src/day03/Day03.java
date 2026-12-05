@@ -1,13 +1,14 @@
 package day03;
 
+import day.Day;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.stream.Stream;
 
 import static java.lang.IO.println;
 
-public class Day03 {
+public class Day03 implements Day<String[][], Integer> {
 	void main() throws IOException {
 		var data = parseInput(Files.readString(Path.of("inputs/day03.txt")));
 		var answer1 = part1(data);
@@ -16,13 +17,15 @@ public class Day03 {
 		println("Answer 2: " + answer2); // 2076
 	}
 
-	private String[][] parseInput(String input) throws IOException {
+	@Override
+	public String[][] parseInput(String input) {
 		return input.lines()
 			.map(line -> line.split(""))
 			.toArray(String[][]::new);
 	}
 
-	private int part1(String[][] data) {
+	@Override
+	public Integer part1(String[][] data) {
 		int nSquares = 0;
 		for (int r = 0; r < data.length; r++) {
 			for (int c = 0; c < data[r].length; c++) {
@@ -48,7 +51,8 @@ public class Day03 {
 		return nSquares;
 	}
 
-	private int part2(String[][] data) {
+	@Override
+	public Integer part2(String[][] data) {
 		int nSquares = 0;
 		for (int r = 0; r < data.length; r++) {
 			for (int c = 0; c < data[r].length; c++) {
