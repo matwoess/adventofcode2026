@@ -16,139 +16,139 @@ class Day03Test extends DayTest<String[][], Integer> {
 	@Override
 	protected Stream<Arguments> providePart1Examples() {
 		return Stream.of(
-			Arguments.of("""
+			Arguments.of(1, """
 				#...#
 				.....
 				.....
 				.....
-				#...#""", 1),
-			Arguments.of("""
+				#...#"""),
+			Arguments.of(1, """
 				.#..#
 				.....
 				.....
 				.#..#
-				.....""", 1),
-			Arguments.of("""
+				....."""),
+			Arguments.of(1, """
 				.....
 				.....
 				.##..
 				.##..
-				.....""", 1),
-			Arguments.of("""
+				....."""),
+			Arguments.of(1, """
 				#.###
 				.##.#
 				##.##
 				.#.#.
-				.##.#""", 1),
-			Arguments.of("""
+				.##.#"""),
+			Arguments.of(2, """
 				#..#
 				.##.
 				.##.
-				#..#""", 2),
-			Arguments.of("""
+				#..#"""),
+			Arguments.of(2, """
 				#...#
 				.....
 				..#.#
 				.....
-				#.#.#""", 2),
-			Arguments.of("""
+				#.#.#"""),
+			Arguments.of(2, """
 				#...#..
 				.......
 				..#...#
 				.......
 				#...#..
 				.......
-				..#...#""", 2),
-			Arguments.of("""
+				..#...#"""),
+			Arguments.of(2, """
 				.##..
 				.##.#
 				.....
 				#.##.
-				..##.""", 2),
-			Arguments.of("""
+				..##."""),
+			Arguments.of(5, """
 				#.#.#
 				.....
 				#.#.#
 				.....
-				#.#.#""", 5),
-			Arguments.of("""
+				#.#.#"""),
+			Arguments.of(30, """
 				#####
 				#####
 				#####
 				#####
-				#####""", 30)
+				#####""")
 		);
 	}
 
 	@Override
 	protected Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-			Arguments.of("""
+			Arguments.of(1, """
 				#...#
 				.....
 				.....
 				.....
-				#...#""", 1),
-			Arguments.of("""
+				#...#"""),
+			Arguments.of(1, """
 				.#...
 				....#
 				.....
 				#....
-				...#.""", 1),
-			Arguments.of("""
+				...#."""),
+			Arguments.of(1, """
 				..#..
 				.....
 				#...#
 				.....
-				..#..""", 1),
-			Arguments.of("""
+				..#.."""),
+			Arguments.of(1, """
 				....#..
 				.......
 				#......
 				.......
 				......#
 				.......
-				..#....""", 1),
-			Arguments.of("""
+				..#...."""),
+			Arguments.of(6, """
 				#..#..#
 				.......
 				.......
 				#..#..#
 				.......
 				.......
-				#..#..#""", 6),
-			Arguments.of("""
+				#..#..#"""),
+			Arguments.of(6, """
 				..#....
 				....#..
 				.#....#
 				...#...
 				#....#.
 				..#....
-				....#..""", 6),
-			Arguments.of("""
+				....#.."""),
+			Arguments.of(5, """
 				#.###
 				.##.#
 				##.##
 				.#.#.
-				.##.#""", 5),
-			Arguments.of("""
+				.##.#"""),
+			Arguments.of(196, """
 				#######
 				#######
 				#######
 				#######
 				#######
 				#######
-				#######""", 196)
+				#######""")
 		);
 	}
 
 	@Override
 	protected Stream<Arguments> providePart1Solution() {
-		return Stream.of(Arguments.of(Input.readInputFile("day03.txt"), 398));
+		return Stream.of(Arguments.of(398, Input.readInputFile("day03.txt")));
 	}
 
 	@Override
 	protected Stream<Arguments> providePart2Solution() {
-		return Stream.of(Arguments.of(Input.readInputFile("day03.txt"), 2076));
+		return Stream.of(Arguments.of(2076, Input.readInputFile("day03.txt")));
 	}
 }

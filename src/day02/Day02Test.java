@@ -17,30 +17,30 @@ class Day02Test extends DayTest<List<Waypoint>, Integer> {
 	@Override
 	protected Stream<Arguments> providePart1Examples() {
 		return Stream.of(
-			Arguments.of("obbvb", 16),
-			Arguments.of("roygbv", 11),
-			Arguments.of("vbgyor", 30),
-			Arguments.of("vvvvvv", 35)
+			Arguments.of(16, "obbvb"),
+			Arguments.of(11, "roygbv"),
+			Arguments.of(30, "vbgyor"),
+			Arguments.of(35, "vvvvvv")
 		);
 	}
 
 	@Override
 	protected Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-			Arguments.of("rybryb", 32),
-			Arguments.of("vrvbvg", 33),
-			Arguments.of("groovyyoyo", 55),
-			Arguments.of("roygbvroygbvroygbv", 103)
+			Arguments.of(32, "rybryb"),
+			Arguments.of(33, "vrvbvg"),
+			Arguments.of(55, "groovyyoyo"),
+			Arguments.of(103, "roygbvroygbvroygbv")
 		);
 	}
 
 	@Override
 	protected Stream<Arguments> providePart1Solution() {
-		return Stream.of(Arguments.of(Input.readInputFile("day02.txt"), 3690));
+		return Stream.of(Arguments.of(3690, Input.readInputFile("day02.txt")));
 	}
 
 	@Override
 	protected Stream<Arguments> providePart2Solution() {
-		return Stream.of(Arguments.of(Input.readInputFile("day02.txt"), 6115));
+		return Stream.of(Arguments.of(6115, Input.readInputFile("day02.txt")));
 	}
 }
