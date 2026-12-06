@@ -26,7 +26,7 @@ class Day05Test extends DayTest<List<Button>, Integer> {
 	@Override
 	protected Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-			Arguments.of(0, "value")
+			Arguments.of(35332647, "[9] [*9] [/2] [1->9] [oct] [bksp]")
 		);
 	}
 
@@ -37,7 +37,7 @@ class Day05Test extends DayTest<List<Button>, Integer> {
 
 	@Override
 	protected Stream<Arguments> providePart2Solution() {
-		return Stream.of(Arguments.of(0, Input.readInputFile("day05.txt")));
+		return Stream.of(Arguments.of(37974037, Input.readInputFile("day05.txt")));
 	}
 
 	@Nested
