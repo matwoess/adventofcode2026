@@ -2,6 +2,7 @@ package day05;
 
 import day.DayTest;
 import day.Input;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.provider.Arguments;
 
@@ -39,42 +40,45 @@ class Day05Test extends DayTest<List<Button>, Integer> {
 		return Stream.of(Arguments.of(0, Input.readInputFile("day05.txt")));
 	}
 
-	@Test
-	void appendButton_replacesZeroOrAppends() {
-		assertEquals("3", Button.of("[3]").apply("0"));
-		assertEquals("33", Button.of("[3]").apply("3"));
-		assertEquals("73", Button.of("[3]").apply("7"));
-	}
+	@Nested
+	class ButtonsFunctionAsExpected {
+		@Test
+		void appendButton_replacesZeroOrAppends() {
+			assertEquals("3", Button.of("[3]").apply("0"));
+			assertEquals("33", Button.of("[3]").apply("3"));
+			assertEquals("73", Button.of("[3]").apply("7"));
+		}
 
-	@Test
-	void multiplyButton_multipliesByInteger() {
-		assertEquals("0", Button.of("[*11]").apply("0"));
-		assertEquals("1353", Button.of("[*11]").apply("123"));
-		assertEquals("11", Button.of("[*11]").apply("1"));
-	}
+		@Test
+		void multiplyButton_multipliesByInteger() {
+			assertEquals("0", Button.of("[*11]").apply("0"));
+			assertEquals("1353", Button.of("[*11]").apply("123"));
+			assertEquals("11", Button.of("[*11]").apply("1"));
+		}
 
-	@Test
-	void divideButton_dividesWithRoundDown() {
-		assertEquals("16", Button.of("[/7]").apply("118"));
-		assertEquals("2", Button.of("[/7]").apply("16"));
-	}
+		@Test
+		void divideButton_dividesWithRoundDown() {
+			assertEquals("16", Button.of("[/7]").apply("118"));
+			assertEquals("2", Button.of("[/7]").apply("16"));
+		}
 
-	@Test
-	void replaceButton_replacesAllOccurrences() {
-		assertEquals("808", Button.of("[1->8]").apply("101"));
-		assertEquals("8", Button.of("[0->8]").apply("0"));
-	}
+		@Test
+		void replaceButton_replacesAllOccurrences() {
+			assertEquals("808", Button.of("[1->8]").apply("101"));
+			assertEquals("8", Button.of("[0->8]").apply("0"));
+		}
 
-	@Test
-	void octalButton_replacesWithOctalRepresentation() {
-		assertEquals("173", Button.of("[oct]").apply("123"));
-		assertEquals("255", Button.of("[oct]").apply("173"));
-	}
+		@Test
+		void octalButton_replacesWithOctalRepresentation() {
+			assertEquals("173", Button.of("[oct]").apply("123"));
+			assertEquals("255", Button.of("[oct]").apply("173"));
+		}
 
-	@Test
-	void backspaceButton_deletesFromRightOrZero() {
-		assertEquals("2", Button.of("[bksp]").apply("26"));
-		assertEquals("0", Button.of("[bksp]").apply("2"));
-		assertEquals("0", Button.of("[bksp]").apply("0"));
+		@Test
+		void backspaceButton_deletesFromRightOrZero() {
+			assertEquals("2", Button.of("[bksp]").apply("26"));
+			assertEquals("0", Button.of("[bksp]").apply("2"));
+			assertEquals("0", Button.of("[bksp]").apply("0"));
+		}
 	}
 }
