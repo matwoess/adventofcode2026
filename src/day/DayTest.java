@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public abstract class DayTest<DATA, OUT> {
-	private final Day<DATA, OUT> day;
+	protected final Day<DATA, OUT> day;
 
 	protected DayTest(Day<DATA, OUT> day) {
 		this.day = day;
