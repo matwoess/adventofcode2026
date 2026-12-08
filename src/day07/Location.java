@@ -3,6 +3,8 @@ package day07;
 import java.util.List;
 
 public sealed interface Location {
+	Location EMPTY_LOC = new Location.Absolute("UNKNOWN", new Coordinates(Integer.MAX_VALUE, Integer.MAX_VALUE));
+
 	String name();
 
 	Coordinates resolve(List<Location> locations);
@@ -37,7 +39,7 @@ public sealed interface Location {
 			Location other = locations.stream()
 					.filter(location -> location.name().equals(other()))
 					.findFirst()
-					.get();
+					.orElse(EMPTY_LOC);
 
 			return other.resolve(locations).plus(offset);
 		}
@@ -49,11 +51,11 @@ public sealed interface Location {
 			Location location1 = locations.stream()
 					.filter(location -> location.name().equals(l1))
 					.findFirst()
-					.get();
+					.orElse(EMPTY_LOC);
 			Location location2 = locations.stream()
 					.filter(location -> location.name().equals(l2))
 					.findFirst()
-					.get();
+					.orElse(EMPTY_LOC);
 			return location1.resolve(locations).halfwayTo(location2.resolve(locations));
 		}
 	}
