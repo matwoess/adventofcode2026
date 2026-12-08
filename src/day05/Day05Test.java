@@ -48,7 +48,7 @@ class Day05Test extends DayTest<List<Button>, Integer> {
 	@Test
 	void stateForAtMost3ButtonPressesMatch() {
 		List<Button> buttons = day.parseInput(EXAMPLE_INPUT);
-		Map<String, List<Button>> reached = Day05.getReachableStates(buttons, 3, (_, _) -> true);
+		Map<String, List<Button>> reached = Day05.getReachableStates(buttons, 3, _ -> true);
 		List<Map.Entry<String, List<Button>>> sortedEntries = reached.entrySet().stream()
 			.sorted(Comparator.comparingInt(e -> Integer.parseInt(e.getKey())))
 			.toList();
