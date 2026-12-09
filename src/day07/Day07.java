@@ -28,30 +28,12 @@ public class Day07 implements Day<List<Location>, String> {
 	}
 
 	public String part2(List<Location> locations) {
-		Map<Location, Coordinates> resolved = locations.stream()
-				.collect(Collectors.toMap(Function.identity(), location -> location.resolve(locations)));
-		Location.Absolute X = findBigX(locations, resolved);
-		Location.Absolute barrelOfQuantumUncertainty = X;
-		Coordinates coords = barrelOfQuantumUncertainty.resolve(locations);
-		return coords.toString();
-	}
-
-	private Location.Absolute findBigX(List<Location> locations, Map<Location, Coordinates> resolved) {
-		for (Location l1 : locations) {
-			for (Location l2 : locations) {
-				if (l2.equals(l1)) continue;
-				for (Location r1 : locations) {
-					for (Location r2 : locations) {
-						if (r2.equals(r1)) continue;
-						Coordinates coords1 = resolved.get(l1).halfwayTo(resolved.get(l2));
-						Coordinates coords2 = resolved.get(r1).halfwayTo(resolved.get(r2));
-						if (coords1.equals(coords2)) {
-							return new Location.Absolute("X", coords1);
-						}
-					}
-				}
-			}
-		}
-		return null;
+		Location.Relative relToX = locations.stream()
+				.filter(location -> location instanceof Location.Relative rel && rel.other().equals("X"))
+				.map(location -> (Location.Relative) location)
+				.findFirst()
+				.get();
+		Coordinates barrelOfQuantumUncertaintyCoords = relToX.resolve(locations).plus(relToX.offset());
+		return barrelOfQuantumUncertaintyCoords.toString();
 	}
 }
