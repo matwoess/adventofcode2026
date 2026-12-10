@@ -1,10 +1,8 @@
 package day08;
 
 import day.DayTest;
-import day.Input;
 import org.junit.jupiter.params.provider.Arguments;
 
-import java.util.List;
 import java.util.stream.Stream;
 
 class Day08Test extends DayTest<PasswordSpec, String> {
@@ -25,17 +23,20 @@ class Day08Test extends DayTest<PasswordSpec, String> {
 	@Override
 	protected Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-				Arguments.of("", "value")
+				Arguments.of("edebcaac", """
+						Seed: abcde
+						Password start: 60
+						Password length: 8""")
 		);
 	}
 
 	@Override
-	protected Stream<Arguments> providePart1Solution() {
-		return Stream.of(Arguments.of("jcmdfshfthmdftjc", Input.readInputFile("day08.txt")));
+	protected String expectedPart1Outcome() {
+		return "jcmdfshfthmdftjc";
 	}
 
 	@Override
-	protected Stream<Arguments> providePart2Solution() {
-		return Stream.of(Arguments.of(0, Input.readInputFile("day08.txt")));
+	protected String expectedPart2Outcome() {
+		throw new UnsupportedOperationException("not implemented");
 	}
 }

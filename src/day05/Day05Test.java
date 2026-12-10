@@ -1,7 +1,6 @@
 package day05;
 
 import day.DayTest;
-import day.Input;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.provider.Arguments;
@@ -24,25 +23,25 @@ class Day05Test extends DayTest<List<Button>, Integer> {
 	@Override
 	protected Stream<Arguments> providePart1Examples() {
 		return Stream.of(
-			Arguments.of(4268, EXAMPLE_INPUT)
+				Arguments.of(4268, EXAMPLE_INPUT)
 		);
 	}
 
 	@Override
 	protected Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-			Arguments.of(35332647, EXAMPLE_INPUT)
+				Arguments.of(35332647, EXAMPLE_INPUT)
 		);
 	}
 
 	@Override
-	protected Stream<Arguments> providePart1Solution() {
-		return Stream.of(Arguments.of(27797, Input.readInputFile("day05.txt")));
+	protected Integer expectedPart1Outcome() {
+		return 27797;
 	}
 
 	@Override
-	protected Stream<Arguments> providePart2Solution() {
-		return Stream.of(Arguments.of(37974037, Input.readInputFile("day05.txt")));
+	protected Integer expectedPart2Outcome() {
+		return 37974037;
 	}
 
 	@Test
@@ -50,38 +49,38 @@ class Day05Test extends DayTest<List<Button>, Integer> {
 		List<Button> buttons = day.parseInput(EXAMPLE_INPUT);
 		Map<String, List<Button>> reached = Day05.getReachableStates(buttons, 3, _ -> true);
 		List<Map.Entry<String, List<Button>>> sortedEntries = reached.entrySet().stream()
-			.sorted(Comparator.comparingInt(e -> Integer.parseInt(e.getKey())))
-			.toList();
+				.sorted(Comparator.comparingInt(e -> Integer.parseInt(e.getKey())))
+				.toList();
 		String outputString = sortedEntries.stream()
-			.map(entry -> entry.getKey() + ": "
-				+ (entry.getValue().isEmpty()
-				? "(no buttons pushed)"
-				: entry.getValue().stream().map(Button::toString).collect(Collectors.joining(""))))
-			.collect(Collectors.joining("\n"));
+				.map(entry -> entry.getKey() + ": "
+						+ (entry.getValue().isEmpty()
+						? "(no buttons pushed)"
+						: entry.getValue().stream().map(Button::toString).collect(Collectors.joining(""))))
+				.collect(Collectors.joining("\n"));
 		assertEquals("""
-				0: (no buttons pushed)
-				1: [9][oct][bksp]
-				2: [9][/2][/2]
-				4: [9][/2]
-				5: [9][oct][/2]
-				8: [9][*9][bksp]
-				9: [9]
-				11: [9][oct]
-				13: [9][oct][oct]
-				36: [9][/2][*9]
-				40: [9][*9][/2]
-				49: [9][9][/2]
-				81: [9][*9]
-				89: [9][*9][1->9]
-				99: [9][9]
-				119: [9][oct][9]
-				121: [9][*9][oct]
-				143: [9][9][oct]
-				729: [9][*9][*9]
-				819: [9][*9][9]
-				891: [9][9][*9]
-				999: [9][9][9]""",
-			outputString);
+						0: (no buttons pushed)
+						1: [9][oct][bksp]
+						2: [9][/2][/2]
+						4: [9][/2]
+						5: [9][oct][/2]
+						8: [9][*9][bksp]
+						9: [9]
+						11: [9][oct]
+						13: [9][oct][oct]
+						36: [9][/2][*9]
+						40: [9][*9][/2]
+						49: [9][9][/2]
+						81: [9][*9]
+						89: [9][*9][1->9]
+						99: [9][9]
+						119: [9][oct][9]
+						121: [9][*9][oct]
+						143: [9][9][oct]
+						729: [9][*9][*9]
+						819: [9][*9][9]
+						891: [9][9][*9]
+						999: [9][9][9]""",
+				outputString);
 	}
 
 	@Nested

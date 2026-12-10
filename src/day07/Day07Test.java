@@ -1,7 +1,6 @@
 package day07;
 
 import day.DayTest;
-import day.Input;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.provider.Arguments;
@@ -47,13 +46,13 @@ class Day07Test extends DayTest<List<Location>, String> {
 	}
 
 	@Override
-	protected Stream<Arguments> providePart1Solution() {
-		return Stream.of(Arguments.of("14998,12951", Input.readInputFile("day07.txt")));
+	protected String expectedPart1Outcome() {
+		return "14998,12951";
 	}
 
 	@Override
-	protected Stream<Arguments> providePart2Solution() {
-		return Stream.of(Arguments.of("0", Input.readInputFile("day07.txt")));
+	protected String expectedPart2Outcome() {
+		return "0";
 	}
 
 	@Nested

@@ -1,7 +1,6 @@
 package day02;
 
 import day.DayTest;
-import day.Input;
 import org.junit.jupiter.params.provider.Arguments;
 
 import java.util.List;
@@ -15,30 +14,30 @@ class Day02Test extends DayTest<List<Waypoint>, Integer> {
 	@Override
 	protected Stream<Arguments> providePart1Examples() {
 		return Stream.of(
-			Arguments.of(16, "obbvb"),
-			Arguments.of(11, "roygbv"),
-			Arguments.of(30, "vbgyor"),
-			Arguments.of(35, "vvvvvv")
+				Arguments.of(16, "obbvb"),
+				Arguments.of(11, "roygbv"),
+				Arguments.of(30, "vbgyor"),
+				Arguments.of(35, "vvvvvv")
 		);
 	}
 
 	@Override
 	protected Stream<Arguments> providePart2Examples() {
 		return Stream.of(
-			Arguments.of(32, "rybryb"),
-			Arguments.of(33, "vrvbvg"),
-			Arguments.of(55, "groovyyoyo"),
-			Arguments.of(103, "roygbvroygbvroygbv")
+				Arguments.of(32, "rybryb"),
+				Arguments.of(33, "vrvbvg"),
+				Arguments.of(55, "groovyyoyo"),
+				Arguments.of(103, "roygbvroygbvroygbv")
 		);
 	}
 
 	@Override
-	protected Stream<Arguments> providePart1Solution() {
-		return Stream.of(Arguments.of(3690, Input.readInputFile("day02.txt")));
+	protected Integer expectedPart1Outcome() {
+		return 3690;
 	}
 
 	@Override
-	protected Stream<Arguments> providePart2Solution() {
-		return Stream.of(Arguments.of(6115, Input.readInputFile("day02.txt")));
+	protected Integer expectedPart2Outcome() {
+		return 6115;
 	}
 }
