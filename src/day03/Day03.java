@@ -4,7 +4,7 @@ import day.Day;
 
 public class Day03 implements Day<String[][], Integer> {
 	void main() {
-		run("inputs/day03.txt");
+		run();
 	}
 
 	@Override

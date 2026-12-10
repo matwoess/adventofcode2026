@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 public class Day05 implements Day<List<Button>, Integer> {
 	void main() {
-		run("day05.txt");
+		run();
 	}
 
 	@Override

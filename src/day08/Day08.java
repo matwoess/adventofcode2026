@@ -4,7 +4,7 @@ import day.Day;
 
 public class Day08 implements Day<PasswordSpec, String> {
 	void main() {
-		run("day08.txt");
+		run();
 	}
 
 	@Override

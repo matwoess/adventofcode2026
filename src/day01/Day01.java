@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 
 public class Day01 implements Day<List<Integer>, Integer> {
 	void main() {
-		run("inputs/day01.txt");
+		run();
 	}
 
 	@Override

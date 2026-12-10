@@ -9,7 +9,7 @@ import java.util.List;
 
 public class Day02 implements Day<List<Waypoint>, Integer> {
 	void main() {
-		run("inputs/day01.txt");
+		run();
 	}
 
 	@Override
@@ -41,9 +41,9 @@ public class Day02 implements Day<List<Waypoint>, Integer> {
 			} else {
 				final Waypoint toCompare = current;
 				Waypoint next = remaining.stream()
-					.distinct()
-					.max(Comparator.comparingInt(w -> getDistance(w, toCompare)))
-					.get();
+						.distinct()
+						.max(Comparator.comparingInt(w -> getDistance(w, toCompare)))
+						.get();
 				remaining.remove(next);
 				sum += getDistance(next, current);
 				current = next;

@@ -4,7 +4,7 @@ import java.util.List;
 
 public class DayXX implements Day<List<String>, Integer> {
 	void main() {
-		run("dayXX.txt");
+		run();
 	}
 
 	@Override

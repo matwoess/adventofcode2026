@@ -3,13 +3,10 @@ package day07;
 import day.Day;
 
 import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 public class Day07 implements Day<List<Location>, String> {
 	void main() {
-		run("day07.txt");
+		run();
 	}
 
 	@Override
