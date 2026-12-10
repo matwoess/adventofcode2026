@@ -1,12 +1,10 @@
-package dayXX;
-
 import day.Day;
 
 import java.util.List;
 
 public class DayXX implements Day<List<String>, Integer> {
 	void main() {
-		run("inputs/dayXX.txt");
+		run("dayXX.txt");
 	}
 
 	@Override
